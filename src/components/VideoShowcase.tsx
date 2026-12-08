@@ -9,6 +9,8 @@ type Video = {
   tools: string;
   src: string;
   poster: string;
+  /** Landscape (16:9) videos get a wider card; default is vertical 9:16. */
+  landscape?: boolean;
 };
 
 /**
@@ -16,6 +18,14 @@ type Video = {
  * into public/videos, then add an entry here. Order here = order on the page.
  */
 export const videos: Video[] = [
+  {
+    title: "How to Register & Book",
+    client: "Mafnaz Clinic",
+    tools: "Google Flow · Stanley Studio",
+    src: "/videos/mafnaz-clinic-promo.mp4",
+    poster: "/videos/mafnaz-clinic-promo-poster.webp",
+    landscape: true,
+  },
   {
     title: "PropVari — How It Works",
     client: "PropVari",
@@ -79,9 +89,11 @@ export function VideoShowcase({ embedded = false }: { embedded?: boolean } = {})
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-40px" }}
             transition={{ duration: 0.5, delay: Math.min(index * 0.08, 0.3) }}
-            className="w-[78%] max-w-[320px] shrink-0 snap-start sm:w-[300px]"
+            className={`shrink-0 snap-start ${video.landscape ? "w-[88%] max-w-[560px] sm:w-[540px]" : "w-[78%] max-w-[320px] sm:w-[300px]"}`}
           >
-            <div className="relative aspect-[9/16] overflow-hidden rounded-2xl border border-hairline bg-surface">
+            <div
+              className={`relative overflow-hidden rounded-2xl border border-hairline bg-surface ${video.landscape ? "aspect-video" : "aspect-[9/16]"}`}
+            >
               <video
                 ref={(el) => {
                   videoRefs.current[index] = el;
